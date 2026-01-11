@@ -1,0 +1,14 @@
+# MediaMTX Configuration
+
+rtmp: yes
+rtmpAddress: :1935
+
+hls: yes
+hlsAddress: :8888
+
+webrtc: yes
+webrtcAddress: :8889
+
+paths:
+  live/stream:
+    runOnDemand: ffmpeg -i rtmp://localhost:1935/live/stream -c copy -f hls -hls_time 2 -hls_list_size 10 /tmp/stream.m3u8

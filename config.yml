@@ -1,0 +1,13 @@
+streams:
+  - url: "rtmp://example.com/live/stream1"
+  - url: "http://example.com/playlist.m3u8"
+  - url: "rtsp://example.com/stream2"
+
+failover:
+  mode: "round-robin"  # or "priority"
+  bitrate_min: 500000  # bits per second
+  loss_max: 5.0       # percent
+
+transcoding:
+  enabled: true
+  hw_accel: "auto"     # vaapi, cuda, or software

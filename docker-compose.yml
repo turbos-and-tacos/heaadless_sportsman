@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./config.yml:/app/config.yml
+      - ./templates:/app/templates
+      - ./static:/app/static
+    depends_on:
+      - mediamtx
+    environment:
+      - PYTHONPATH=/app/src
+
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    ports:
+      - "1935:1935"  # RTMP
+      - "8888:8888"  # HLS
+      - "8889:8889"  # WebRTC
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml
